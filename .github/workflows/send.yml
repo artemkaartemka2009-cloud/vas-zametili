@@ -6,24 +6,23 @@ workflow_dispatch:
 jobs:
 send:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Send message
-    env:
-      TOKEN: ${{ secrets.BOT_TOKEN }}
-      CHAT_ID: ${{ secrets.CHAT_ID }}
-    run: |
-      python - <<'PY'
-      import os
-      import json
-      import urllib.request
+- name: Send message
+env:
+TOKEN: ${{ secrets.BOT_TOKEN }}
+CHAT_ID: ${{ secrets.CHAT_ID }}
+run: |
+python - <<'PY'
+import os
+import json
+import urllib.request
 
       data = {
           "chat_id": os.environ["CHAT_ID"],
-          "text": "СИСТЕМА ОБНАРУЖИЛА АКТИВНОСТЬ.",
+          "text": "Подарочек",
           "reply_markup": {
               "inline_keyboard": [[{
-                  "text": "ВАС ЗАМЕТИЛИ 👁",
+                  "text": "Это тебе <3",
                   "url": "https://artemkaartemka2009-cloud.github.io/vas-zametili/"
               }]]
           }
