@@ -21,10 +21,12 @@ import urllib.request
           "chat_id": os.environ["CHAT_ID"],
           "text": "Подарочек",
           "reply_markup": {
-              "inline_keyboard": [[{
-                  "text": "Это тебе <3",
-                  "url": "https://artemkaartemka2009-cloud.github.io/vas-zametili/"
-              }]]
+              "inline_keyboard": [[
+                  {
+                      "text": "Это тебе <3",
+                      "url": "https://artemkaartemka2009-cloud.github.io/vas-zametili/"
+                  }
+              ]]
           }
       }
 
