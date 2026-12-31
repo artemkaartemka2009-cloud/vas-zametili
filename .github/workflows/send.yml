@@ -1,0 +1,42 @@
+name: Send Telegram Button
+
+on:
+workflow_dispatch:
+
+jobs:
+send:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Send message
+    env:
+      TOKEN: ${{ secrets.BOT_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+    run: |
+      python - <<'PY'
+      import os
+      import json
+      import urllib.request
+
+      data = {
+          "chat_id": os.environ["CHAT_ID"],
+          "text": "СИСТЕМА ОБНАРУЖИЛА АКТИВНОСТЬ.",
+          "reply_markup": {
+              "inline_keyboard": [[{
+                  "text": "ВАС ЗАМЕТИЛИ 👁",
+                  "url": "https://artemkaartemka2009-cloud.github.io/vas-zametili/"
+              }]]
+          }
+      }
+
+      url = "https://api.telegram.org/bot" + os.environ["TOKEN"] + "/sendMessage"
+
+      req = urllib.request.Request(
+          url,
+          data=json.dumps(data).encode(),
+          headers={"Content-Type": "application/json"}
+      )
+
+      with urllib.request.urlopen(req, timeout=30) as r:
+          print(r.read().decode())
+      PY
